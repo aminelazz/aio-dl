@@ -38,7 +38,10 @@ Universal asynchronous Python (`>=3.10`) download manager for HTTP/HTTPS, BitTor
 - **BitTorrent downloads**: Requires `aria2c` available in `PATH` (optional if you do not download torrents; pure-Python `.torrent` bencode inspection works without `aria2c`).
 
 ```powershell
-# Clone and install in editable mode with dev/test dependencies
+# Install from PyPI
+pip install aio-dl-manager
+
+# Or clone and install in editable mode with dev/test dependencies
 pip install -e ".[dev]"
 ```
 

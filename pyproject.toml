@@ -3,8 +3,8 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aio-dl"
-version = "0.1.0"
+name = "aio-dl-manager"
+version = "0.1.1"
 description = "Universal asynchronous download manager for HTTP, Torrents, YouTube, Google Drive, Mega, Gofile, Buzzheavier, Pixeldrain, MediaFire, and more — with Rich CLI and JSON-RPC 2.0 daemon."
 readme = "README.md"
 requires-python = ">=3.10"
