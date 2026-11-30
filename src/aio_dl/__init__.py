@@ -19,7 +19,7 @@ from aio_dl.models import (
 from aio_dl.rpc import JsonRpcClient, JsonRpcServer
 from aio_dl.selector import FileSelector
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 
 
 async def inspect(
