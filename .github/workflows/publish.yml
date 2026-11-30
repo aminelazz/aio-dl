@@ -48,6 +48,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install build twine
 
+      - name: Set package version from Git tag
+        if: github.ref_type == 'tag'
+        run: |
+          python - << 'EOF'
+          import os, re
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          version = tag[1:] if tag.startswith("v") else tag
+
+          pyproject = Path("pyproject.toml")
+          pyproject.write_text(
+              re.sub(r'^version\s*=\s*"[^"]+"', f'version = "{version}"', pyproject.read_text(), count=1, flags=re.M)
+          )
+
+          init_file = Path("src/aio_dl/__init__.py")
+          init_file.write_text(
+              re.sub(r'^__version__\s*=\s*"[^"]+"', f'__version__ = "{version}"', init_file.read_text(), count=1, flags=re.M)
+          )
+          print(f"Updated package version to {version}")
+          EOF
+
       - name: Build sdist (.tar.gz) and wheel (.whl)
         run: python -m build
 
