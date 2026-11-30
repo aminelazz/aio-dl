@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aio-dl"
+version = "0.1.0"
+description = "Universal asynchronous download manager for HTTP, Torrents, YouTube, Google Drive, Mega, Gofile, Buzzheavier, Pixeldrain, MediaFire, and more — with Rich CLI and JSON-RPC 2.0 daemon."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "aiohttp>=3.9.0",
+    "aiofiles>=23.2.0",
+    "cryptography>=41.0.0",
+    "yt-dlp>=2024.1.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pydantic>=2.6.0",
+]
+authors = [{ name = "Amine EL AZZOUZI", email = "simo.20052011@gmail.com" }]
+keywords = ["async", "downloader", "torrent", "aria2", "yt-dlp", "gdrive", "mega", "gofile", "jsonrpc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/aminelazz/aio-dl"
+Repository = "https://github.com/aminelazz/aio-dl"
+Issues = "https://github.com/aminelazz/aio-dl/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+aio-dl = "aio_dl.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
